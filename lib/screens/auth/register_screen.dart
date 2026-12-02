@@ -67,33 +67,103 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Daftar akun')),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.fromLTRB(22, 22, 22, 28),
           children: [
-            AuthTextField(label: 'Email', controller: _email),
-            const SizedBox(height: 16),
-            AuthTextField(
-              label: 'Kata sandi',
-              controller: _password,
-              obscureText: _obscure,
-              onToggle: () => setState(() => _obscure = !_obscure),
+            Row(
+              children: [
+                IconButton.filledTonal(
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: const Icon(Icons.arrow_back_rounded),
+                ),
+                const SizedBox(width: 10),
+                const Text(
+                  'Buat akun',
+                  style: TextStyle(
+                    color: Color(0xFF17345F),
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 16),
-            AuthTextField(
-              label: 'Konfirmasi kata sandi',
-              controller: _confirmation,
-              obscureText: _obscure,
+            const SizedBox(height: 18),
+            Container(
+              padding: const EdgeInsets.all(22),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF164CA8), Color(0xFF2876E8)],
+                ),
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.person_add_alt_1_rounded,
+                    color: Colors.white,
+                    size: 30,
+                  ),
+                  SizedBox(height: 20),
+                  Text(
+                    'Mulai presensi lebih mudah',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 20,
+                    ),
+                  ),
+                  SizedBox(height: 5),
+                  Text(
+                    'Lengkapi data akun untuk membuat akun Anda.',
+                    style: TextStyle(color: Colors.white70, fontSize: 13),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 24),
-            SizedBox(
-              height: 52,
-              child: ElevatedButton(
-                onPressed: _loading ? null : _register,
-                child: _loading
-                    ? const CircularProgressIndicator()
-                    : const Text('Daftar'),
+            const SizedBox(height: 22),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  children: [
+                    AuthTextField(label: 'Email', controller: _email),
+                    const SizedBox(height: 14),
+                    AuthTextField(
+                      label: 'Kata sandi',
+                      controller: _password,
+                      obscureText: _obscure,
+                      onToggle: () => setState(() => _obscure = !_obscure),
+                    ),
+                    const SizedBox(height: 14),
+                    AuthTextField(
+                      label: 'Konfirmasi kata sandi',
+                      controller: _confirmation,
+                      obscureText: _obscure,
+                    ),
+                    const SizedBox(height: 20),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.icon(
+                        onPressed: _loading ? null : _register,
+                        icon: _loading
+                            ? const SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : const Icon(Icons.check_rounded),
+                        label: Text(_loading ? 'Memproses...' : 'Daftar'),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

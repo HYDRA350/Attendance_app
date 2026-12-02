@@ -58,37 +58,108 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Presensi Digital')),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.fromLTRB(22, 34, 22, 28),
           children: [
-            AuthTextField(label: 'Email', controller: _email),
-            const SizedBox(height: 16),
-            AuthTextField(
-              label: 'Kata sandi',
-              controller: _password,
-              obscureText: _obscure,
-              onToggle: () => setState(() => _obscure = !_obscure),
-            ),
-            const SizedBox(height: 24),
-            SizedBox(
-              height: 52,
-              child: ElevatedButton(
-                onPressed: _loading ? null : _login,
-                child: _loading
-                    ? const CircularProgressIndicator()
-                    : const Text('Masuk'),
+            Container(
+              height: 190,
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF164CA8), Color(0xFF2876E8)],
+                ),
+                borderRadius: BorderRadius.circular(26),
+              ),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Icon(Icons.fact_check_rounded, color: Colors.white, size: 34),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Presensi Digital',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 24,
+                        ),
+                      ),
+                      SizedBox(height: 5),
+                      Text(
+                        'Catat kehadiran Anda dengan mudah.',
+                        style: TextStyle(color: Colors.white70, fontSize: 13),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
-            TextButton(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) =>
-                      RegisterScreen(authServices: widget.authServices),
+            const SizedBox(height: 28),
+            const Text(
+              'Selamat datang',
+              style: TextStyle(
+                color: Color(0xFF17345F),
+                fontSize: 22,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 5),
+            const Text(
+              'Masuk ke akun untuk melanjutkan',
+              style: TextStyle(color: Color(0xFF7B8BA3), fontSize: 13),
+            ),
+            const SizedBox(height: 20),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  children: [
+                    AuthTextField(label: 'Email', controller: _email),
+                    const SizedBox(height: 14),
+                    AuthTextField(
+                      label: 'Kata sandi',
+                      controller: _password,
+                      obscureText: _obscure,
+                      onToggle: () => setState(() => _obscure = !_obscure),
+                    ),
+                    const SizedBox(height: 20),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.icon(
+                        onPressed: _loading ? null : _login,
+                        icon: _loading
+                            ? const SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : const Icon(Icons.login_rounded),
+                        label: Text(_loading ? 'Memproses...' : 'Masuk'),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              child: const Text('Daftar'),
+            ),
+            const SizedBox(height: 14),
+            Center(
+              child: TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        RegisterScreen(authServices: widget.authServices),
+                  ),
+                ),
+                child: const Text('Belum punya akun?  Daftar'),
+              ),
             ),
           ],
         ),

@@ -22,45 +22,117 @@ class RecordCard extends StatelessWidget {
       duration = '$hours jam ${minutes.toString().padLeft(2, '0')} menit';
     }
 
-    Widget thumbnail = const SizedBox(
-      height: 64,
-      width: 64,
-      child: Icon(Icons.photo),
+    Widget thumbnail = Container(
+      height: 68,
+      width: 68,
+      decoration: BoxDecoration(
+        color: const Color(0xFFEAF2FF),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: const Icon(Icons.photo_outlined, color: Color(0xFF1759C7)),
     );
     if (record.checkInPhotoPath != null &&
         File(record.checkInPhotoPath!).existsSync()) {
       thumbnail = ClipRRect(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(14),
         child: Image.file(
           File(record.checkInPhotoPath!),
-          height: 64,
-          width: 64,
+          height: 68,
+          width: 68,
           fit: BoxFit.cover,
         ),
       );
     }
 
     return Card(
-      child: ListTile(
-        contentPadding: const EdgeInsets.all(12),
-        leading: GestureDetector(
-          onTap: () => PhotoViewer.open(context, record.checkInPhotoPath),
-          child: thumbnail,
-        ),
-        title: Text(date),
-        subtitle: Column(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Masuk: ${time.format(record.checkInTime)}'),
-            Text(
-              checkout == null
-                  ? 'Pulang: Belum pulang'
-                  : 'Pulang: ${time.format(checkout)}',
+            GestureDetector(
+              onTap: () => PhotoViewer.open(context, record.checkInPhotoPath),
+              child: thumbnail,
             ),
-            if (duration.isNotEmpty) Text('Durasi: $duration'),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    date,
+                    style: const TextStyle(
+                      color: Color(0xFF17345F),
+                      fontWeight: FontWeight.w800,
+                      fontSize: 14,
+                    ),
+                  ),
+                  const SizedBox(height: 9),
+                  _TimeLine(
+                    label: 'Masuk',
+                    value: time.format(record.checkInTime),
+                  ),
+                  const SizedBox(height: 5),
+                  _TimeLine(
+                    label: 'Pulang',
+                    value: checkout == null
+                        ? 'Belum pulang'
+                        : time.format(checkout),
+                  ),
+                  if (duration.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 9,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEAF2FF),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        duration,
+                        style: const TextStyle(
+                          color: Color(0xFF1759C7),
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ],
         ),
       ),
     );
   }
+}
+
+class _TimeLine extends StatelessWidget {
+  const _TimeLine({required this.label, required this.value});
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      SizedBox(
+        width: 48,
+        child: Text(
+          label,
+          style: const TextStyle(color: Color(0xFF7B8BA3), fontSize: 11),
+        ),
+      ),
+      Text(
+        value,
+        style: const TextStyle(
+          color: Color(0xFF344B6B),
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    ],
+  );
 }
